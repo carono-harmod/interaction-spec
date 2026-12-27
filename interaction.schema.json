@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/carono-harmod/interaction-spec/schema/0.1.0",
+  "$defs": {
+    "descriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "source",
+        "transport",
+        "entries"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "harmod.interaction/0.1"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transport": {
+          "const": "local-mailbox/0.1"
+        },
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "node",
+              "label",
+              "input"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "node": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "input": {
+                "enum": [
+                  "text",
+                  "json"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "session",
+        "updated"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "harmod.interaction/0.1"
+        },
+        "session": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "updated": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "session",
+        "id",
+        "entry",
+        "created",
+        "input"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "harmod.interaction/0.1"
+        },
+        "session": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "entry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "input": true
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "session",
+        "id",
+        "ok",
+        "payload"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "harmod.interaction/0.1"
+        },
+        "session": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "payload": true
+      }
+    }
+  }
+}
